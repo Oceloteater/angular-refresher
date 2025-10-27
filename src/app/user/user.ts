@@ -1,14 +1,24 @@
-import { Component } from '@angular/core';
-import { DUMMY_USERS } from '../dummy-users';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Card } from "../shared/card/card";
+
+type UserType = { id: string; name: string; avatar: string; };
 
 @Component({
   selector: 'app-user',
-  imports: [],
+  imports: [Card],
   templateUrl: './user.html',
   styleUrl: './user.css'
 })
 export class User {
-  selectedUser = DUMMY_USERS[randomIndex];
-}
+  @Input({ required: true}) user!: UserType;
+  @Input({ required: true}) selected: boolean = false;
+  @Output() select = new EventEmitter<string>();
 
-const randomIndex = Math.floor(Math.random() * DUMMY_USERS.length);
+  get imagePath() {
+    return 'assets/users/' + this.user.avatar;
+  }
+
+  onSelectUser() {
+    this.select.emit(this.user.id);
+  }
+}
