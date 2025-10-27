@@ -1,6 +1,7 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, inject, Input } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { Card } from "../../shared/card/card";
+import { TasksService } from '../tasks.service';
 
 type TaskType = {
   id: string;
@@ -18,9 +19,10 @@ type TaskType = {
 })
 export class Task {
   @Input({ required: true }) task!: TaskType;
-  @Output() complete = new EventEmitter<string>();
+
+   private tasksService = inject(TasksService);
 
   onCompletedTask() {
-    this.complete.emit(this.task.id)
+    this.tasksService.removeTask(this.task.id);
   }
 }
